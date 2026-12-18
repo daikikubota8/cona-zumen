@@ -427,8 +427,8 @@ const RULES = [
 // 既存店舗
 const STORES = [
   {id:'hiratsuka', name:'平塚店', badge:'最新決定形・21.5坪モデルの決定版', status:'実績', cats:['density','kitchen','sink','drink','equip'],
-   area:71.20, tsubo:21.5, seats:53, note:'ボックス12席・テーブル16席・ベンチ25席',
-   specs:[['客席面積','49.50㎡'],['厨房面積','15.06㎡'],['厨房通路','716mm'],['SS台','D450mm'],['シンク','W450×D600（1槽）'],['ワインセラー','W635×D593×H1335（大型）']]},
+   area:71.20, tsubo:21.5, seats:53, note:'ボックス12席・テーブル16席・ベンチ25席（2026年8月図面）。ワインセラーは図面表記が W520×D600 で、ご提供値（W635×D593×H1335）と異なるため要確認。',
+   specs:[['客席面積','49.50㎡'],['厨房面積','15.06㎡'],['スタッフルーム','3.17㎡'],['トイレ','①1.98㎡／②1.49㎡'],['厨房通路','716mm'],['SS台','W450×D450／W1100×D450'],['シンク','W450×D600（1槽）'],['ドリンクテーブル','W1860×D545'],['コールドテーブル','冷凍冷蔵 W1800×D600×H850／ホテルパン付 W1500×D600'],['製氷機','930×545×1040（115kg）'],['ワインセラー（ご提供値）','W635×D593×H1335（大型）'],['ワインセラー（図面表記）','W520×D600']]},
   {id:'hitachinaka', name:'ひたちなか店', badge:'ゆったり・ドリ場神動線モデル', status:'実績', cats:['density','sink','drink'],
    area:84.54, tsubo:25.57, seats:58, note:'',
    specs:[['ドリンクテーブル','W2000×D600'],['シンク','W600×D600 一槽大型'],['ワインセラー','W635'],['コールドテーブル','W1800']]},
@@ -438,24 +438,36 @@ const STORES = [
   {id:'tamachi', name:'田町芝浦店', badge:'壁面ロングベンチ＋外席8席', status:'実績', cats:['density'],
    area:71.83, tsubo:21.73, seats:56, note:'店内56席（外席8席含め計62席）／店内坪あたり席数で算出',
    specs:[['客席面積','51.68㎡'],['厨房面積','16.78㎡']]},
-  {id:'kamata', name:'蒲田店', badge:'', status:'実績', cats:['density','seat'],
+  {id:'kamata', name:'蒲田店', badge:'2016年10月図面', status:'実績', cats:['density','seat','equip'],
    area:65.46, tsubo:19.80, seats:51, note:'店内51席（カウンター6・ソファ29・テーブル16）＋外部12席＝計63席',
-   specs:[['客席','12.59坪'],['厨房','5.71坪'],['WC','1.50坪'],['天板','W550差込天板']]},
+   specs:[['客席','41.62㎡（12.59坪）'],['厨房','18.88㎡（5.71坪）'],['WC','4.96㎡（1.50坪）'],['電気容量','動力75A／電灯60A'],['天板','テーブル固定 W550×D600／差込天板'],['コールドテーブル','W1800／W1500×D600×H850'],['製氷機','M-8／45kg W630×D450×H800'],['ワインセラー','W595×D543']]},
   {id:'kawasaki', name:'川崎店', badge:'大容量水切り網の発祥店', status:'実績', cats:['density','drink'],
-   area:91.77, tsubo:27.76, seats:64, note:'19卓：カウンター9・2名席15・4名席28・6名席12',
+   area:91.77, tsubo:27.76, seats:64, note:'19卓：カウンター9・2名席15・4名席28・6名席12（2013年1月図面）',
    specs:[['水切り網','84×39cm（大容量）']]},
   {id:'yokohama', name:'横浜西口店', badge:'高密度モデル', status:'実績', cats:['density','sink'],
    area:64.8, tsubo:19.6, seats:60, areaLabel:'ホール面積', note:'23卓',
    specs:[['ドリンク場シンク','内径40×46cm（ベスト基準）'],['電気','12.94kW'],['ガス','46.8kW']],
    warn:'厨房内手洗シンクがW300（内径25cm）でフライパンが洗えず、反面教師となった。'},
+  {id:'tsuruyacho', name:'横浜鶴屋町店', badge:'2017年8月図面・地下1階を含む', status:'実績', cats:['density','kitchen','equip'],
+   area:99.96, tsubo:30.24, seats:68, note:'店内総床面積ベース（外部11.50㎡は別）。入口ベンチソファ18・ビッグテーブル8・アイランド4名席12・カウンター6・店内奥ベンチ24',
+   specs:[['客席','72.74㎡（22.00坪）'],['厨房','19.92㎡（6.03坪）'],['ガス容量合計','150.4kW（湯沸器16号相当×2を含む）'],['電気容量','100V 8.886kW／三相200V 6.0kW'],['ピザ窯','ガス Duo-GRANDE（23.2kW）'],['排気フード','W4229×D910'],['ワインラック','W4785×D400']]},
   {id:'keikyukamata', name:'京急蒲田店', badge:'2階建て', status:'実績', cats:['density','equip'],
-   area:80.36, tsubo:24.3, seats:54, note:'1F 28席／2F 26席',
-   specs:[['1F面積','39.0㎡'],['2F面積','41.36㎡'],['ダムウェーター','DW（カゴ500×500／積載30kg）']]},
-  {id:'omiya', name:'大宮店', badge:'& SPICE', status:'実績', cats:['density'],
-   area:92.84, tsubo:27.85, seats:68, note:'ベンチ50・カウンター6・ビッグ12（＋テラス10）',
-   specs:[['客席面積','80.02㎡'],['厨房面積','16.33㎡']]},
+   area:80.36, tsubo:24.3, seats:54, note:'1F 28席（4人席6卓24席＋2人席2卓4席）／2F 26席（4人席4卓16席＋2人席5卓10席）',
+   specs:[['1F面積','39.0㎡（11.79坪）'],['2F面積','41.36㎡（12.51坪・階段含む）'],['ダムウェーター','DW（カゴ500×500／積載30kg）※位置は図面上不明'],['1F配管','GT FL+300 M-6／配管振替調整'],['2F','ドライ厨房／避難梯子／席設置不可の箇所を要確認']]},
+  {id:'omiya', name:'大宮店', badge:'& SPICE', status:'実績', cats:['density','drink','equip'],
+   area:92.84, tsubo:27.85, seats:68, note:'ベンチソファ50・カウンター6・ビッグテーブル12（＋テラス10）。客席80.02㎡＋厨房16.33㎡が床面積92.84㎡を超えるため要確認。',
+   specs:[['客席面積','80.02㎡（23.46坪）'],['厨房面積','16.33㎡（4.89坪）'],['コールドテーブル','冷蔵 1800×600／ピザ用トッピング 1800×600（1/6×4）'],['ドリンクテーブル','1270×600'],['製氷機','95kg 1000×600'],['ピザ窯','1106×806'],['手洗い用シンク','W450×D600']]},
+  {id:'tachikawa', name:'立川店', badge:'2017年6月図面', status:'実績', cats:['density','equip'],
+   area:74.846, tsubo:22.64, seats:54, note:'テーブル席54席。面積は有効面積（厨房客席73.468㎡＋トイレ1.378㎡）。床上げ FL+150。',
+   specs:[['コールドテーブル','サンドイッチ／コールド W1500×D600×H850'],['フライヤー','W360×D600'],['シンク','1槽 W500×D600'],['製氷機','95kタイプ／35kタイプ'],['ワインセラー','W595×D543'],['リーチインショーケース','1200×650×1900'],['ソイルドテーブル','W1200']]},
+  {id:'tokorozawa', name:'所沢店', badge:'2015年1月図面', status:'実績', cats:['density','drink','equip'],
+   area:64.998, tsubo:19.49, seats:42, note:'店内42席（ソファ31・カウンター5・テーブル6）＋テラス13席＝計55席。床上げ FL+200。',
+   specs:[['ピザ窯','1100×850'],['コールドテーブル','冷蔵 1800×600／ピザ用トッピング 1500×600（1/6×4）'],['製氷機','100kg 900×600（CM-100K-50）'],['ワインセラー','1500×500'],['ドリンクテーブル','1306×600'],['一層シンク','500×600']]},
+  {id:'kinshicho', name:'錦糸町店', badge:'2021年2月更新図面', status:'実績', cats:['density','equip'],
+   area:null, tsubo:null, seats:null, note:'総席数62席。1F 42席（4名テーブル24・2名テーブル10・パーティールームA 8）／2F 20席（パーティールームB 8・C 12）。図面の面積表記は文字化けで読み取れず。',
+   specs:[['製氷機','IM-115DM-1-ST 930×545×1040（横浜鶴屋町と同サイズ）'],['冷凍ストッカー','43L W318×D531×H865'],['パーティールームA卓','W1100×D600'],['収納棚','奥行き350']]},
   {id:'kabukicho', name:'歌舞伎町店', badge:'初期高密度モデル', status:'実績', cats:['density'],
-   area:null, tsubo:null, seats:52, note:'ハイテーブル30・テーブル16・ローカウンター6',
+   area:null, tsubo:null, seats:52, note:'ハイテーブル30・テーブル16・ローカウンター6。図面PDFは画像のみで文字を読み取れないため、席数はご提供値です。',
    specs:[]},
   {id:'kaya', name:'KAYAビル1F', badge:'検討中物件', status:'検討中', cats:['density'],
    area:71, tsubo:21.5, seats:null, seatsMin:50, seatsMax:54, note:'グロス約24.5坪／有効約21.5坪（71㎡）／幅6.71m×奥行12.1mのスケルトン',
@@ -491,7 +503,14 @@ const EQUIP = [
   {id:'e25', cat:'equip', grp:'2階建て特有設備', name:'ダムウェーター', model:'DW', dim:'カゴ 500 × 500', note:'積載30〜50kg（京急蒲田店は30kg）'},
   {id:'e26', cat:'equip', grp:'2階建て特有設備', name:'GT FL+300 配管振替', model:'', dim:'—', note:'2階建て店舗の配管'}
 ];
-const EQUIP_GROUPS = ['調理機器','冷却・製氷・ショーケース','洗浄・シンク','2階建て特有設備'];
+EQUIP.push(
+  {id:'e27', cat:'equip', grp:'他店図面の採用機器', name:'ガスピッツァ窯', model:'Duo-GRANDE（架台付）', dim:'W1004 × D804 × H1501.6', gas:'都市ガス15A 23.2kW', note:'横浜鶴屋町店（2017）'},
+  {id:'e28', cat:'equip', grp:'他店図面の採用機器', name:'ガスレンジ', model:'KXY-960', dim:'W900 × D600 × H850', gas:'都市ガス25A 40.1kW', note:'横浜鶴屋町店'},
+  {id:'e29', cat:'equip', grp:'他店図面の採用機器', name:'ガスフライヤー', model:'KFE-35', dim:'W360 × D600 × H850', gas:'都市ガス15A 7.1kW', note:'横浜鶴屋町店'},
+  {id:'e30', cat:'equip', grp:'他店図面の採用機器', name:'湯沸器 16号相当', model:'', dim:'—', gas:'都市ガス15A 34.9kW × 2台', water:'給水20A／給湯20A', note:'横浜鶴屋町店'},
+  {id:'e31', cat:'sink', grp:'他店図面の採用機器', name:'食器洗浄機', model:'A-50-E05', dim:'W600 × D600 × H1310', power:'三相200V 6.0kW', note:'横浜鶴屋町店'}
+);
+const EQUIP_GROUPS = ['調理機器','冷却・製氷・ショーケース','洗浄・シンク','2階建て特有設備','他店図面の採用機器'];
 
 // ホシザキ 見積費用実績（税別）
 const ESTIMATES = [
@@ -541,7 +560,7 @@ const CHECKS = [
   {id:'c7', cat:'kitchen', text:'厨房メイン通路幅', std:'700mm 以上（調理ライン／実績716mm）'},
   {id:'c8', cat:'kitchen', text:'SS台の奥行き', std:'435〜450mm（おしぼりカゴ400が入る）'},
   {id:'c9', cat:'kitchen', text:'厨房入口の開口幅', std:'650mm（機器搬入経路も確認）'},
-  {id:'c21', cat:'kitchen', text:'電力容量（契約・引込）', std:'CONAは最低75A必要／100Aあると安牌'},
+  {id:'c21', cat:'kitchen', text:'電力容量（契約・引込）', std:'CONAは最低75A必要／100Aあると安牌（蒲田店図面：動力75A・電灯60A）'},
   {id:'c22', cat:'kitchen', text:'サイドピザ コールドテーブル上の電源（コンセント）設置', std:'コールドテーブルの上にも電源を設置'},
   {id:'c23', cat:'kitchen', text:'厨房の水除け', std:'必要に応じて設置'},
   {id:'c24', cat:'kitchen', text:'厨房の壁面ステン貼り', std:'壁にステンを貼ってもらう'},
@@ -672,7 +691,7 @@ function renderEquip(){
         </article>`; }).join('')}</div></div>`;
   }
   html += EQUIP_GROUPS.map(g=>({g, items:list.filter(e=>e.grp===g)})).filter(x=>x.items.length).map(x=>`
-    <div class="grp"><div class="grp-h"><div class="ic" style="background:#efe8dc">${{'調理機器':'🔥','冷却・製氷・ショーケース':'🧊','洗浄・シンク':'🚰','2階建て特有設備':'🏢'}[x.g]}</div><h3>${x.g}</h3><span class="ct" style="color:var(--ink);background:#efe8dc">${x.items.length}</span></div>
+    <div class="grp"><div class="grp-h"><div class="ic" style="background:#efe8dc">${{'調理機器':'🔥','冷却・製氷・ショーケース':'🧊','洗浄・シンク':'🚰','2階建て特有設備':'🏢','他店図面の採用機器':'📐'}[x.g]}</div><h3>${x.g}</h3><span class="ct" style="color:var(--ink);background:#efe8dc">${x.items.length}</span></div>
       <div class="grid g3">${x.items.map(e=>`
         <article class="card ec" data-cat="${e.cat}">
           <div class="nm">${hl(e.name)}</div>
@@ -864,7 +883,7 @@ function renderSimOut(){
       <div class="clr"><div class="l">💧 給排水</div><div class="v">給水15A／排水25A×2</div><div class="n">茹で麺機 KHK-103GD</div></div>
       <div class="clr"><div class="l">🔌 電力容量（契約）</div><div class="v num">75A以上</div><div class="n">100Aあると安牌</div></div>
     </div>
-    <p class="note">主要機器4種＋食洗機のスペック合算（坪数に連動しない標準構成の目安）。照明・空調・その他機器は含みません。参考：横浜西口店 電気12.94kW／ガス46.8kW。主要4機器（窯・ケトル・フライヤー・ガステーブル）の合計幅は W2,430mm（隙間・下台含まず）。</p>
+    <p class="note">主要機器4種＋食洗機のスペック合算（坪数に連動しない標準構成の目安）。照明・空調・その他機器は含みません。参考：横浜西口店 電気12.94kW／ガス46.8kW、横浜鶴屋町店 電気（100V 8.886kW＋三相200V 6.0kW）／ガス150.4kW（湯沸器2台含む）、蒲田店 動力75A・電灯60A。主要4機器（窯・ケトル・フライヤー・ガステーブル）の合計幅は W2,430mm（隙間・下台含まず）。</p>
   </div>
 
   <div class="card pad">
