@@ -225,19 +225,64 @@ input[type=range]{width:100%;margin:14px 0 2px;accent-color:var(--brand);height:
 .eq b{font-size:13.5px;display:block}
 .eq span{font-size:11.5px;color:var(--mute);display:block;line-height:1.4}
 
+/* compare */
+.spec .row{cursor:pointer;border-radius:10px;transition:background .15s;align-items:center}
+.spec .row:hover,.spec .row:focus-visible{background:#f7f3ec;outline:none}
+.spec .row dd{display:flex;align-items:center;gap:6px}
+.spec .row dd::after{content:"›";color:var(--brand);font-size:18px;font-weight:900;line-height:1}
+.tile[data-cmp]{cursor:pointer;transition:.15s;border:1.5px solid transparent}
+.tile[data-cmp]:hover,.tile[data-cmp]:focus-visible{border-color:var(--brand);outline:none}
+.tile[data-cmp] .l::after{content:" ›";color:var(--brand);font-weight:900}
+.hintbar{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--ink2);background:var(--brand-t);border-radius:12px;padding:8px 12px;margin:-4px 0 14px}
+.cm-ov{position:fixed;inset:0;z-index:60;background:rgba(31,26,23,.55);display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.cm-sheet{background:var(--bg);width:100%;max-width:720px;max-height:90vh;max-height:90dvh;border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:cmup .22s ease}
+@keyframes cmup{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:760px){.cm-ov{align-items:center}.cm-sheet{border-radius:24px;max-height:86vh}}
+.cm-head{padding:16px 16px 10px;background:#fff;border-bottom:1px solid var(--line)}
+.cm-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.cm-top .k{font-size:11px;font-weight:800;color:var(--brand);letter-spacing:.06em}
+.cm-top h3{font-size:21px;font-weight:900;line-height:1.25;margin-top:1px}
+.cm-top p{font-size:12px;color:var(--mute);margin-top:2px}
+.cm-x{flex:none;width:38px;height:38px;border-radius:50%;background:#f1ebe0;font-size:16px;font-weight:800}
+.cm-chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.cm-chips::-webkit-scrollbar{display:none}
+.cm-chips button{flex:none;height:30px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:12px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.cm-chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cm-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px calc(22px + env(safe-area-inset-bottom))}
+.cm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.cm-stats>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center}
+.cm-stats .l{font-size:10.5px;color:var(--mute);font-weight:700}
+.cm-stats .v{font-size:16px;font-weight:900;margin-top:1px}
+.cm-stats .s{font-size:10px;color:var(--mute)}
+.cm-sort{display:flex;gap:6px;margin-bottom:10px;align-items:center;font-size:11.5px;color:var(--mute);font-weight:700}
+.cm-sort button{height:28px;padding:0 11px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:11.5px;font-weight:800;color:var(--ink2)}
+.cm-sort button[aria-pressed=true]{border-color:var(--brand);background:var(--brand-t);color:var(--brand-d)}
+.cm-row{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px}
+.cm-row.me{border-color:var(--brand);background:#fff9f7}
+.cm-r1{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cm-nm{font-size:13.5px;font-weight:800}
+.cm-nm em{font-style:normal;font-size:10px;font-weight:800;background:var(--brand);color:#fff;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.cm-nm small{display:block;font-size:10.5px;color:var(--mute);font-weight:600}
+.cm-val{font-size:14px;font-weight:900;text-align:right}
+.cm-bar{height:7px;border-radius:99px;background:#efe8dc;margin-top:8px;overflow:hidden}
+.cm-bar i{display:block;height:100%;border-radius:99px;background:#9a8f83}
+.cm-row.me .cm-bar i{background:var(--brand)}
+.cm-rank{display:inline-block;min-width:22px;height:22px;border-radius:99px;background:#efe8dc;color:var(--ink2);font-size:11px;font-weight:900;text-align:center;line-height:22px;margin-right:8px}
+.cm-none{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.6}
+.cm-foot{font-size:11px;color:var(--mute);margin-top:10px}
+@media print{.cm-ov{display:none!important}}
+
 /* equipment */
 .ec{padding:15px 15px 14px 18px;position:relative;overflow:hidden}
 .ec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
 .ec .nm{font-size:14px;font-weight:800;line-height:1.35}
-.ec .md{font-size:11.5px;font-weight:700;color:var(--c);margin-top:1px;min-height:1px}
+.ec .md{font-size:11.5px;font-weight:700;color:var(--c);margin-top:1px}
 .ec .dm{font-size:18px;font-weight:900;margin-top:8px;letter-spacing:-.005em}
 .ec .dm small{font-size:10px;font-weight:700;color:var(--mute);margin-right:6px}
 .tags{display:grid;gap:5px;margin-top:10px}
 .tag{display:flex;gap:8px;align-items:baseline;font-size:12px;border-radius:10px;padding:6px 9px;line-height:1.4}
 .tag b{flex:none;font-size:10.5px;min-width:30px}
-.tag.e{background:#fff4d6;color:#7a5200}
-.tag.g{background:#ffe9e2;color:#9e3320}
-.tag.w{background:#e3f0ff;color:#1d4f9e}
+.tag.e{background:#fff4d6;color:#7a5200}.tag.g{background:#ffe9e2;color:#9e3320}.tag.w{background:#e3f0ff;color:#1d4f9e}
 .ec .nt{font-size:11.5px;color:var(--mute);margin-top:9px;line-height:1.5}
 .est{padding:16px}
 .est .st-n{font-size:14px;font-weight:900}
@@ -347,6 +392,7 @@ textarea.field{height:auto;padding:12px 14px;line-height:1.6;resize:vertical}
   <section id="tab-check" class="tab-panel hidden"></section>
   <p class="foot">社内基準・実績データに基づく目安です。最終判断は図面・消防／保健所・メーカー仕様で必ず確認してください。</p>
 </main>
+<div id="cmp" class="cm-ov hidden no-print" role="dialog" aria-modal="true" aria-label="店舗比較"></div>
 <nav id="tabs-bot" class="tabs-bot no-print" role="tablist"></nav>
 
 <script>
@@ -440,7 +486,7 @@ const STORES = [
    specs:[['客席面積','51.68㎡'],['厨房面積','16.78㎡']]},
   {id:'kamata', name:'蒲田店', badge:'2016年10月図面', status:'実績', cats:['density','seat','equip'],
    area:65.46, tsubo:19.80, seats:51, note:'店内51席（カウンター6・ソファ29・テーブル16）＋外部12席＝計63席',
-   specs:[['客席','41.62㎡（12.59坪）'],['厨房','18.88㎡（5.71坪）'],['WC','4.96㎡（1.50坪）'],['電気容量','動力75A／電灯60A'],['天板','テーブル固定 W550×D600／差込天板'],['コールドテーブル','W1800／W1500×D600×H850'],['製氷機','M-8／45kg W630×D450×H800'],['ワインセラー','W595×D543']]},
+   specs:[['客席面積','41.62㎡（12.59坪）'],['厨房面積','18.88㎡（5.71坪）'],['WC','4.96㎡（1.50坪）'],['電気容量','動力75A／電灯60A'],['天板','テーブル固定 W550×D600／差込天板'],['コールドテーブル','W1800／W1500×D600×H850'],['製氷機','M-8／45kg W630×D450×H800'],['ワインセラー','W595×D543']]},
   {id:'kawasaki', name:'川崎店', badge:'大容量水切り網の発祥店', status:'実績', cats:['density','drink'],
    area:91.77, tsubo:27.76, seats:64, note:'19卓：カウンター9・2名席15・4名席28・6名席12（2013年1月図面）',
    specs:[['水切り網','84×39cm（大容量）']]},
@@ -450,7 +496,7 @@ const STORES = [
    warn:'厨房内手洗シンクがW300（内径25cm）でフライパンが洗えず、反面教師となった。'},
   {id:'tsuruyacho', name:'横浜鶴屋町店', badge:'2017年8月図面・地下1階を含む', status:'実績', cats:['density','kitchen','equip'],
    area:99.96, tsubo:30.24, seats:68, note:'店内総床面積ベース（外部11.50㎡は別）。入口ベンチソファ18・ビッグテーブル8・アイランド4名席12・カウンター6・店内奥ベンチ24',
-   specs:[['客席','72.74㎡（22.00坪）'],['厨房','19.92㎡（6.03坪）'],['ガス容量合計','150.4kW（湯沸器16号相当×2を含む）'],['電気容量','100V 8.886kW／三相200V 6.0kW'],['ピザ窯','ガス Duo-GRANDE（23.2kW）'],['排気フード','W4229×D910'],['ワインラック','W4785×D400']]},
+   specs:[['客席面積','72.74㎡（22.00坪）'],['厨房面積','19.92㎡（6.03坪）'],['ガス容量合計','150.4kW（湯沸器16号相当×2を含む）'],['電気容量','100V 8.886kW／三相200V 6.0kW'],['ピザ窯','ガス Duo-GRANDE（23.2kW）'],['排気フード','W4229×D910'],['ワインラック','W4785×D400']]},
   {id:'keikyukamata', name:'京急蒲田店', badge:'2階建て', status:'実績', cats:['density','equip'],
    area:80.36, tsubo:24.3, seats:54, note:'1F 28席（4人席6卓24席＋2人席2卓4席）／2F 26席（4人席4卓16席＋2人席5卓10席）',
    specs:[['1F面積','39.0㎡（11.79坪）'],['2F面積','41.36㎡（12.51坪・階段含む）'],['ダムウェーター','DW（カゴ500×500／積載30kg）※位置は図面上不明'],['1F配管','GT FL+300 M-6／配管振替調整'],['2F','ドライ厨房／避難梯子／席設置不可の箇所を要確認']]},
@@ -501,15 +547,13 @@ const EQUIP = [
   {id:'e23', cat:'sink', grp:'洗浄・シンク', name:'二槽シンク', model:'', dim:'W900 × D600'},
   {id:'e24', cat:'sink', grp:'洗浄・シンク', name:'ソイルドシンク', model:'', dim:'W840 × D620'},
   {id:'e25', cat:'equip', grp:'2階建て特有設備', name:'ダムウェーター', model:'DW', dim:'カゴ 500 × 500', note:'積載30〜50kg（京急蒲田店は30kg）'},
-  {id:'e26', cat:'equip', grp:'2階建て特有設備', name:'GT FL+300 配管振替', model:'', dim:'—', note:'2階建て店舗の配管'}
-];
-EQUIP.push(
+  {id:'e26', cat:'equip', grp:'2階建て特有設備', name:'GT FL+300 配管振替', model:'', dim:'—', note:'2階建て店舗の配管'},
   {id:'e27', cat:'equip', grp:'他店図面の採用機器', name:'ガスピッツァ窯', model:'Duo-GRANDE（架台付）', dim:'W1004 × D804 × H1501.6', gas:'都市ガス15A 23.2kW', note:'横浜鶴屋町店（2017）'},
   {id:'e28', cat:'equip', grp:'他店図面の採用機器', name:'ガスレンジ', model:'KXY-960', dim:'W900 × D600 × H850', gas:'都市ガス25A 40.1kW', note:'横浜鶴屋町店'},
   {id:'e29', cat:'equip', grp:'他店図面の採用機器', name:'ガスフライヤー', model:'KFE-35', dim:'W360 × D600 × H850', gas:'都市ガス15A 7.1kW', note:'横浜鶴屋町店'},
   {id:'e30', cat:'equip', grp:'他店図面の採用機器', name:'湯沸器 16号相当', model:'', dim:'—', gas:'都市ガス15A 34.9kW × 2台', water:'給水20A／給湯20A', note:'横浜鶴屋町店'},
   {id:'e31', cat:'sink', grp:'他店図面の採用機器', name:'食器洗浄機', model:'A-50-E05', dim:'W600 × D600 × H1310', power:'三相200V 6.0kW', note:'横浜鶴屋町店'}
-);
+];
 const EQUIP_GROUPS = ['調理機器','冷却・製氷・ショーケース','洗浄・シンク','2階建て特有設備','他店図面の採用機器'];
 
 // ホシザキ 見積費用実績（税別）
@@ -685,13 +729,14 @@ function renderEquip(){
         const pct = e.disc/e.list*100;
         return `<article class="card est"><div class="st-n">${hl(e.store)}</div>
           <div class="net num">${yen(e.net)}<small>税別</small></div>
-          <div class="bar" title="定価に対する値引率"><i style="width:${100-pct}%"></i></div>
+          <div class="bar"><i style="width:${100-pct}%"></i></div>
           <div class="ln"><span>定価</span><b class="num">${yen(e.list)}</b></div>
           <div class="ln"><span>出精値引（${fmt(pct,1)}%）</span><b class="num">▲${yen(e.disc)}</b></div>
         </article>`; }).join('')}</div></div>`;
   }
+  const GI = {'調理機器':'🔥','冷却・製氷・ショーケース':'🧊','洗浄・シンク':'🚰','2階建て特有設備':'🏢','他店図面の採用機器':'📐'};
   html += EQUIP_GROUPS.map(g=>({g, items:list.filter(e=>e.grp===g)})).filter(x=>x.items.length).map(x=>`
-    <div class="grp"><div class="grp-h"><div class="ic" style="background:#efe8dc">${{'調理機器':'🔥','冷却・製氷・ショーケース':'🧊','洗浄・シンク':'🚰','2階建て特有設備':'🏢','他店図面の採用機器':'📐'}[x.g]}</div><h3>${x.g}</h3><span class="ct" style="color:var(--ink);background:#efe8dc">${x.items.length}</span></div>
+    <div class="grp"><div class="grp-h"><div class="ic" style="background:#efe8dc">${GI[x.g]}</div><h3>${x.g}</h3><span class="ct" style="color:var(--ink);background:#efe8dc">${x.items.length}</span></div>
       <div class="grid g3">${x.items.map(e=>`
         <article class="card ec" data-cat="${e.cat}">
           <div class="nm">${hl(e.name)}</div>
@@ -705,6 +750,139 @@ function renderEquip(){
           ${e.url?`<a class="linkbtn no-print" href="${e.url}" target="_blank" rel="noopener">🔗 商品ページ（Amazon） ↗</a>`:''}
         </article>`).join('')}</div></div>`).join('');
   el.innerHTML = html;
+}
+
+/* ================= 店舗間 比較 ================= */
+const KEY_ORDER = ['総面積','席数','坪あたり席数','客席面積','厨房面積','厨房通路','SS台','コールドテーブル','ドリンクテーブル','製氷機','ピザ窯','ワインセラー','シンク','手洗いシンク','ドリンク場シンク','フライヤー','電気容量','ガス容量'];
+function specKey(label){
+  const t = String(label);
+  if(/厨房通路/.test(t)) return '厨房通路';
+  if(/^客席/.test(t)) return '客席面積';
+  if(/^厨房(面積)?$/.test(t)) return '厨房面積';
+  if(/^スタッフルーム/.test(t)) return 'スタッフルーム';
+  if(/^(トイレ|WC)/.test(t)) return 'トイレ・WC';
+  if(/コールド/.test(t)) return 'コールドテーブル';
+  if(/ドリンクテーブル/.test(t)) return 'ドリンクテーブル';
+  if(/ドリンク場シンク/.test(t)) return 'ドリンク場シンク';
+  if(/手洗/.test(t)) return '手洗いシンク';
+  if(/シンク/.test(t)) return 'シンク';
+  if(/製氷/.test(t)) return '製氷機';
+  if(/ピザ窯/.test(t)) return 'ピザ窯';
+  if(/ワインセラー/.test(t)) return 'ワインセラー';
+  if(/ワインラック/.test(t)) return 'ワインラック';
+  if(/フライヤー/.test(t)) return 'フライヤー';
+  if(/^ガス/.test(t)) return 'ガス容量';
+  if(/^電気/.test(t)) return '電気容量';
+  if(/^SS台/.test(t)) return 'SS台';
+  if(/リーチイン/.test(t)) return 'リーチインショーケース';
+  if(/ソイルド/.test(t)) return 'ソイルドテーブル';
+  if(/天板/.test(t)) return 'テーブル・天板';
+  return t;
+}
+const NUMKEY = {
+  '総面積':{u:'㎡',d:2,re:null}, '席数':{u:'席',d:0,re:null}, '坪あたり席数':{u:'席/坪',d:2,re:null},
+  '客席面積':{u:'㎡',d:2,re:/([\d.]+)\s*㎡/}, '厨房面積':{u:'㎡',d:2,re:/([\d.]+)\s*㎡/},
+  '厨房通路':{u:'mm',d:0,re:/([\d.]+)\s*mm/}, 'ガス容量':{u:'kW',d:1,re:/([\d.]+)\s*kW/}
+};
+const NOTES = {
+  '総面積':'面積の取り方は店舗ごとに異なります（横浜西口＝ホール面積、立川＝有効面積、横浜鶴屋町＝店内総床面積）。',
+  '坪あたり席数':'店内席ベース。面積の取り方が店舗ごとに異なるため目安です。',
+  '席数':'外席・テラス席は含みません（店内席ベース）。',
+  'ガス容量':'横浜鶴屋町は湯沸器16号相当×2台を含む合計値です。'
+};
+function cmpEntries(key){
+  const out = [];
+  STORES.forEach(s=>{
+    const list = [];
+    if(key==='総面積' && s.area) list.push({label:s.areaLabel||'', text:`${fmt(s.area,2)}㎡${s.tsubo?'（'+fmt(s.tsubo,2)+'坪）':''}`, num:s.area});
+    else if(key==='席数'){
+      if(s.seats) list.push({label:'', text:s.seats+'席', num:s.seats});
+      else if(s.seatsMin) list.push({label:'想定', text:`${s.seatsMin}〜${s.seatsMax}席（想定）`, num:null});
+    }
+    else if(key==='坪あたり席数'){
+      const sp = seatsPerTsubo(s);
+      if(sp) list.push({label:'', text:fmt(sp,2)+'席/坪', num:sp});
+      else if(s.seatsMin && s.tsubo) list.push({label:'想定', text:`${fmt(s.seatsMin/s.tsubo,2)}〜${fmt(s.seatsMax/s.tsubo,2)}席/坪（想定）`, num:null});
+    }
+    else s.specs.forEach(([k,v])=>{
+      if(specKey(k)!==key) return;
+      const nk = NUMKEY[key]; let num = null;
+      if(nk && nk.re){ const m = String(v).match(nk.re); if(m) num = parseFloat(m[1]); }
+      list.push({label:(k!==key?k:''), text:v, num});
+    });
+    if(list.length) out.push({store:s, items:list});
+  });
+  return out;
+}
+const cmp = {key:null, from:null, sort:'desc'};
+function cmpKeys(){
+  const counts = {};
+  ['総面積','席数','坪あたり席数'].forEach(k=>counts[k]=cmpEntries(k).length);
+  STORES.forEach(s=>s.specs.forEach(([k])=>{ const kk=specKey(k); if(!(kk in counts)) counts[kk]=cmpEntries(kk).length; }));
+  const ks = Object.keys(counts).filter(k=>counts[k]>=2 || k===cmp.key);
+  ks.sort((a,b)=>{ const ia=KEY_ORDER.indexOf(a), ib=KEY_ORDER.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib) || counts[b]-counts[a]; });
+  return ks;
+}
+function openCmp(key, from){
+  cmp.key = key; cmp.from = from||cmp.from;
+  cmp.sort = NUMKEY[key] ? 'desc' : 'store';
+  renderCmp();
+  const ov = $('#cmp'); ov.classList.remove('hidden'); document.body.style.overflow='hidden';
+  const x = ov.querySelector('.cm-x'); if(x) x.focus();
+}
+function closeCmp(){ $('#cmp').classList.add('hidden'); document.body.style.overflow=''; }
+function renderCmp(){
+  const key = cmp.key; const nk = NUMKEY[key];
+  const data = cmpEntries(key);
+  const ks = cmpKeys();
+  const total = STORES.length;
+  let rows = data.map(d=>{
+    const ns = d.items.map(i=>i.num).filter(v=>v!=null);
+    return {d, n: ns.length? Math.max.apply(null, ns) : null};
+  });
+  if(nk){
+    const num = rows.filter(r=>r.n!=null), rest = rows.filter(r=>r.n==null);
+    if(cmp.sort==='store') num.sort((a,b)=>STORES.indexOf(a.d.store)-STORES.indexOf(b.d.store));
+    else num.sort((a,b)=> cmp.sort==='asc'? a.n-b.n : b.n-a.n);
+    rows = num.concat(rest);
+  }
+  const nums = rows.filter(r=>r.n!=null);
+  const max = nums.length? Math.max.apply(null, nums.map(r=>r.n)) : 0;
+  let stats = '';
+  if(nk && nums.length>=2){
+    const avg = nums.reduce((a,r)=>a+r.n,0)/nums.length;
+    const hi = nums.reduce((a,r)=>r.n>a.n?r:a), lo = nums.reduce((a,r)=>r.n<a.n?r:a);
+    const f = v=>fmt(v,nk.d)+nk.u;
+    stats = `<div class="cm-stats"><div><div class="l">平均</div><div class="v num">${f(avg)}</div><div class="s">${nums.length}店舗</div></div>
+      <div><div class="l">最大</div><div class="v num">${f(hi.n)}</div><div class="s">${esc(hi.d.store.name)}</div></div>
+      <div><div class="l">最小</div><div class="v num">${f(lo.n)}</div><div class="s">${esc(lo.d.store.name)}</div></div></div>`;
+  }
+  const sortUI = nk ? `<div class="cm-sort"><span>並び順</span>
+    <button type="button" data-cmp-sort="desc" aria-pressed="${cmp.sort==='desc'}">大きい順</button>
+    <button type="button" data-cmp-sort="asc" aria-pressed="${cmp.sort==='asc'}">小さい順</button>
+    <button type="button" data-cmp-sort="store" aria-pressed="${cmp.sort==='store'}">店舗順</button></div>` : '';
+  const have = new Set(data.map(d=>d.store.id));
+  const missing = STORES.filter(s=>!have.has(s.id)).map(s=>s.name);
+  let rank = 0;
+  const rowsHtml = rows.map(r=>{
+    const s = r.d.store; const me = s.id===cmp.from;
+    const rk = (nk && r.n!=null && cmp.sort!=='store') ? `<span class="cm-rank">${++rank}</span>` : '';
+    const inner = r.d.items.map((it,i)=>`<div class="cm-r1" ${i?'style="margin-top:6px"':''}>
+      <div class="cm-nm">${i===0?rk+esc(s.name)+(me?'<em>選択中</em>':''):''}${it.label?`<small>${esc(it.label)}</small>`:''}</div>
+      <div class="cm-val num">${esc(it.text)}</div></div>`).join('');
+    const bar = (nk && r.n!=null && max>0) ? `<div class="cm-bar"><i style="width:${Math.max(3,r.n/max*100)}%"></i></div>` : '';
+    return `<div class="cm-row ${me?'me':''}">${inner}${bar}</div>`;
+  }).join('');
+  $('#cmp').innerHTML = `<div class="cm-sheet" role="document">
+    <div class="cm-head">
+      <div class="cm-top"><div><div class="k">店舗比較</div><h3>${esc(key)}</h3><p>全${total}店舗中 ${data.length}店舗に記載</p></div>
+      <button type="button" class="cm-x" data-cmp-close aria-label="閉じる">✕</button></div>
+      <div class="cm-chips">${ks.map(k=>`<button type="button" data-cmp-key="${esc(k)}" aria-pressed="${k===key}">${esc(k)}</button>`).join('')}</div>
+    </div>
+    <div class="cm-body">${stats}${sortUI}${rowsHtml||'<div class="empty">記載のある店舗がありません。</div>'}
+      ${missing.length?`<div class="cm-none">記載なし：${missing.map(esc).join('、')}</div>`:''}
+      ${NOTES[key]?`<div class="cm-foot">※${NOTES[key]}</div>`:''}</div></div>`;
+  const ch = $('#cmp .cm-chips [aria-pressed=true]'); if(ch && ch.scrollIntoView) ch.scrollIntoView({inline:'center',block:'nearest'});
 }
 
 /* ================= 3. 既存店舗 ================= */
@@ -729,7 +907,8 @@ function costSection(){
 }
 function renderStores(){
   const list = fStores(); const el = $('#tab-stores');
-  let html = `<div class="sec-title"><div><h2>既存店実績</h2><p>${STORES.filter(s=>s.status!=='検討中').length}店舗の実績と検討中物件の比較</p></div></div>`;
+  let html = `<div class="sec-title"><div><h2>既存店実績</h2><p>${STORES.filter(s=>s.status!=='検討中').length}店舗の実績と検討中物件の比較</p></div></div>
+    <div class="hintbar no-print">👆 カード内の項目（面積・席数・コールドテーブルなど）をタップすると、全店舗と比較できます</div>`;
   if(!list.length){ el.innerHTML = html+(fCost().length? costSection(): empty()); return; }
 
   const bars = list.map(s=>({s, v:seatsPerTsubo(s)})).filter(x=>x.v);
@@ -749,12 +928,12 @@ function renderStores(){
       <div class="sc-h"><h3>${hl(s.name)}</h3><span class="pill ${s.status==='検討中'?'plan':'done'}">${s.status}</span></div>
       ${s.badge?`<div class="bd">${hl(s.badge)}</div>`:''}
       <div class="tiles">
-        <div class="tile"><div class="l">${s.areaLabel||'面積'}</div><div class="b num">${s.area? fmt(s.area,2):'—'}${s.area?'<span class="s">㎡</span>':''}</div><div class="s">${s.tsubo? fmt(s.tsubo,2)+'坪':'&nbsp;'}</div></div>
-        <div class="tile"><div class="l">席数</div><div class="b num">${seatTxt}</div><div class="s">${s.seats?'席':(s.seatsMin?'席（想定）':'&nbsp;')}</div></div>
-        <div class="tile hi"><div class="l">坪あたり</div><div class="b num">${spTxt}</div><div class="s">席/坪</div></div>
+        <div class="tile" role="button" tabindex="0" data-cmp="総面積" data-from="${s.id}"><div class="l">${s.areaLabel||'面積'}</div><div class="b num">${s.area? fmt(s.area,2):'—'}${s.area?'<span class="s">㎡</span>':''}</div><div class="s">${s.tsubo? fmt(s.tsubo,2)+'坪':'&nbsp;'}</div></div>
+        <div class="tile" role="button" tabindex="0" data-cmp="席数" data-from="${s.id}"><div class="l">席数</div><div class="b num">${seatTxt}</div><div class="s">${s.seats?'席':(s.seatsMin?'席（想定）':'&nbsp;')}</div></div>
+        <div class="tile hi" role="button" tabindex="0" data-cmp="坪あたり席数" data-from="${s.id}"><div class="l">坪あたり</div><div class="b num">${spTxt}</div><div class="s">席/坪</div></div>
       </div>
       ${s.note?`<p class="note">${hl(s.note)}</p>`:''}
-      ${s.specs.length?`<dl class="spec">${s.specs.map(([k,v])=>`<div><dt>${hl(k)}</dt><dd>${hl(v)}</dd></div>`).join('')}</dl>`:''}
+      ${s.specs.length?`<dl class="spec">${s.specs.map(([k,v])=>`<div class="row" role="button" tabindex="0" data-cmp="${esc(specKey(k))}" data-from="${s.id}"><dt>${hl(k)}</dt><dd>${hl(v)}</dd></div>`).join('')}</dl>`:''}
       ${s.warn?`<div class="warn">⚠ 反面教師：${hl(s.warn)}</div>`:''}
       ${s.tsubo?`<div class="go no-print"><button type="button" class="btn block" data-sim="${s.tsubo}">▶ ${fmt(s.tsubo,2)}坪でシミュレート</button></div>`:''}
     </article>`; }).join('')}</div>`;
@@ -951,6 +1130,10 @@ $('#q').addEventListener('input', e=>{
 $('#qclear').addEventListener('click', ()=>{ $('#q').value=''; state.q=''; $('#qclear').classList.add('hidden'); renderAll(); });
 $('#cats').addEventListener('click', e=>{ const b=e.target.closest('[data-cat]'); if(!b) return; state.cat=b.dataset.cat; renderAll(); });
 document.addEventListener('click', e=>{
+  if(e.target.closest('[data-cmp-close]') || e.target.id==='cmp'){ closeCmp(); return; }
+  const ck = e.target.closest('[data-cmp-key]'); if(ck){ cmp.key=ck.dataset.cmpKey; cmp.sort = NUMKEY[cmp.key]?'desc':'store'; renderCmp(); const b=$('#cmp .cm-body'); if(b) b.scrollTop=0; return; }
+  const cs = e.target.closest('[data-cmp-sort]'); if(cs){ cmp.sort=cs.dataset.cmpSort; renderCmp(); return; }
+  const co = e.target.closest('[data-cmp]'); if(co){ openCmp(co.dataset.cmp, co.dataset.from); return; }
   const tab = e.target.closest('[data-tab]'); if(tab){ setTab(tab.dataset.tab); return; }
   const sim = e.target.closest('[data-sim]');
   if(sim){ state.sim.tsubo = parseFloat(sim.dataset.sim); save(); renderSimShell(); renderSimOut(); setTab('sim'); return; }
@@ -959,6 +1142,10 @@ document.addEventListener('click', e=>{
   const st = e.target.closest('[data-style]');
   if(st){ state.sim.style=st.dataset.style; save(); syncStyleBtn(); renderSimOut(); return; }
   if(e.target.id==='chk-reset'){ if(confirm('チェックをすべてリセットしますか？')){ state.checks={}; save(); renderCheck(); } }
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape' && !$('#cmp').classList.contains('hidden')){ closeCmp(); return; }
+  if((e.key==='Enter'||e.key===' ') && e.target.matches && e.target.matches('[data-cmp][role=button]')){ e.preventDefault(); openCmp(e.target.dataset.cmp, e.target.dataset.from); }
 });
 document.addEventListener('input', e=>{
   const t=e.target;
